@@ -1,0 +1,57 @@
+<%- include('includes/head') %>
+<%- include('includes/nav') %>
+
+<div class="container my-4">
+  <h1 class="text-center">Meus Contatos</h1>
+  <%- include('includes/messages') %>
+
+  <div class="text-right mb-3 my-4 text-center">
+    <a href="/contacts/new" class="btn btn-success">Novo Contato</a>
+  </div>
+
+  <div class="responsive-table text-center">
+    <table class="table table-bordered table-md table-sm text-nowrap">
+      <thead class="thead-dark">
+        <tr>
+          <th>Nome</th>
+          <th>Sobrenome</th>
+          <th>Telefone</th>
+          <th>Email</th>
+          <th>Ações</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% contacts.forEach(contact => { %>
+          <tr>
+            <td><%= contact.name %></td>
+            <td><%= contact.surname %></td>
+            <td><%= contact.phonenumber %></td>
+            <td><%= contact.email %></td>
+            <td>
+              <a href="/contacts/<%= contact._id %>/edit" class="btn btn-warning btn-sm">Editar</a>
+              <form action="/contacts/<%= contact._id %>?_method=DELETE" method="POST" style="display:inline;" onsubmit="return confirm('Tem certeza que deseja excluir este contato?')">
+                <button class="btn btn-danger btn-sm">Excluir</button>
+              </form>
+            </td>
+          </tr>
+        <% }) %>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="pagination text-center my-3">
+    <% if (currentPage > 1) { %>
+      <a href="/app?page=<%= currentPage - 1 %>" class="btn btn-outline-primary mr-2">Anterior</a>
+    <% } %>
+
+    Página <%= currentPage %> de <%= totalPages %>
+
+    <% if (currentPage < totalPages) { %>
+      <a href="/app?page=<%= currentPage + 1 %>" class="btn btn-outline-primary ml-2">Próxima</a>
+    <% } %>
+  </div>
+
+</div>
+
+
+<%- include('includes/footer') %>

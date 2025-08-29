@@ -1,0 +1,36 @@
+
+  <%- include('includes/head') %>
+
+  <%- include('includes/nav') %>
+  <div class="container mt-5">
+
+    <% if (typeof erro !== 'undefined' && erro) { %>
+      <div class="alert alert-danger text-center"><%= erro %></div>
+    <% } %>
+
+    <h2><%= contact ? "Editar Contato" : "Novo Contato" %></h2>
+
+    <form action="<%= contact ? '/contacts/' + contact._id + '?_method=PUT' : '/contacts' %>" method="POST">
+      <div class="form-group">
+        <label>Nome</label>
+        <input type="text" class="form-control" name="name" value="<%= contact?.name || '' %>" required>
+      </div>
+      <div class="form-group">
+        <label>Sobrenome</label>
+        <input type="text" class="form-control" name="surname" value="<%= contact?.surname || '' %>" required>
+      </div>
+      <div class="form-group">
+        <label>Telefone</label>
+        <input type="text" class="form-control" name="phonenumber" value="<%= contact?.phonenumber || '' %>">
+      </div>
+      <div class="form-group">
+        <label>Email</label>
+        <input type="email" class="form-control" name="email" value="<%= contact?.email || '' %>" required>
+      </div>
+
+      <button type="submit" class="btn btn-primary">Salvar</button>
+      <a href="/app" class="btn btn-secondary">Cancelar</a>
+    </form>
+  </div>
+  <%- include('includes/footer') %>
+
